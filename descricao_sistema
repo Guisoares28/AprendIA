@@ -1,0 +1,310 @@
+📌 Visão Geral do Sistema — AprendIA
+
+AprendIA é uma plataforma web gamificada de aprendizado em tecnologia, focada na criação automática de trilhas de estudo personalizadas, geradas com apoio de Inteligência Artificial.
+O sistema coleta informações do usuário, entende seus objetivos, nível de experiência e área de atuação desejada, e então cria roadmaps estruturados em módulos e tarefas, promovendo o aprendizado progressivo por meio de mecânicas de jogo (XP, níveis, badges, conquistas e moedas).
+
+O objetivo principal é transformar o aprendizado técnico em uma experiência semelhante a um game, mantendo o usuário engajado, motivado e com sensação constante de progresso.
+
+🧱 Arquitetura e Stack Tecnológica
+
+Backend
+
+Java 21
+
+Spring Boot (Spring Web)
+
+API responsável por:
+
+Autenticação
+
+Gerenciamento de usuários
+
+Criação e persistência de trilhas
+
+Comunicação com a API do Gemini (IA)
+
+Frontend
+
+Thymeleaf para renderização das páginas
+
+HTMX para atualização parcial da interface (ex: barra de XP, progresso de módulos, badges desbloqueadas)
+
+HTML, CSS e JavaScript
+
+Padrão de Interface
+
+Estilo tecnológico e futurista
+
+Paleta de cores baseada em preto + roxo/púrpura
+
+Elementos visuais inspirados em jogos (HUD, barras de progresso, cards, ícones de conquistas)
+
+🔐 Tela de Login — AprendIA
+
+A tela inicial do sistema é a Tela de Login.
+
+Características Visuais:
+
+Fundo predominantemente preto
+
+Detalhes em roxo/púrpura, com brilho suave e efeitos tecnológicos
+
+Tipografia moderna, com aparência futurista
+
+Sensação de sistema/game tecnológico
+
+Elementos da Tela:
+
+Logo/Nome da aplicação: AprendIA
+
+Campos:
+
+Email ou Username
+
+Senha
+
+Botão: Entrar
+
+Link ou botão: “Não tem conta? Cadastre-se”
+
+Ao clicar em Cadastrar-se, o usuário é direcionado para a tela de cadastro.
+
+📝 Tela de Cadastro (Formulário)
+
+A tela de cadastro coleta as informações necessárias para personalizar a trilha de aprendizado do usuário.
+
+Campos do Formulário:
+
+Nome completo
+
+Username
+
+Email
+
+Senha
+
+Nível de experiência (ex: iniciante, intermediário, avançado)
+
+Área que pretende atuar (lista de opções)
+
+Subárea que pretende atuar (lista dinâmica baseada na área escolhida)
+
+Linguagem que deseja aprender (lista dinâmica baseada na área/subárea)
+
+Comportamento Inteligente:
+
+Ao selecionar a área, o sistema disponibiliza apenas as subáreas compatíveis
+
+Ao selecionar a subárea, o sistema exibe as linguagens e tecnologias relacionadas
+
+Após o cadastro:
+
+O usuário é autenticado
+
+Redirecionado automaticamente para a Tela Principal
+
+🏠 Tela Principal — Dashboard Gamificado
+
+A Tela Principal funciona como o hub central da experiência do usuário, semelhante à tela inicial de um jogo.
+
+Estilo Visual:
+
+Mesmo padrão visual da tela de login
+
+Fundo escuro
+
+Elementos em roxo/púrpura
+
+Cards, barras de progresso e indicadores visuais
+
+🎮 Perfil do Usuário (HUD de Game)
+
+Na tela principal, existe uma área dedicada ao “personagem” do usuário:
+
+Avatar do usuário
+
+Nome / Username
+
+Nível atual
+
+Barra de XP (atualizada dinamicamente com HTMX)
+
+Quantidade de moedas
+
+Área de atuação escolhida
+
+Essa seção deve lembrar a interface de um RPG ou jogo online.
+
+🧠 Verificação de Trilha de Aprendizado
+
+Ao carregar a tela principal, o sistema verifica automaticamente:
+
+Existe uma trilha de aprendizado criada para este usuário?
+
+Caso NÃO exista:
+
+O sistema exibe um botão destacado:
+
+“Criar Trilha de Aprendizado”
+
+Ao clicar:
+
+O sistema reúne todas as informações fornecidas no cadastro
+
+Envia uma requisição para a API do Gemini
+
+A IA retorna uma trilha personalizada
+
+🧩 Estrutura da Trilha de Aprendizado
+
+A trilha é composta por:
+
+Módulos
+
+Cada módulo contém uma quantidade variável de tarefas
+
+Quantidade definida dinamicamente pela IA
+
+Exemplos de Tarefas:
+
+Estudo teórico
+
+Prática
+
+Pequenos desafios
+
+Revisões
+
+Missões específicas
+
+Ao concluir tarefas:
+
+O usuário ganha XP
+
+A barra de XP é atualizada via HTMX
+
+O usuário pode subir de nível
+
+Pode desbloquear conquistas, moedas e progresso visual
+
+🏅 Tela de Badges
+
+A Tela de Badges apresenta os itens colecionáveis do sistema.
+
+Características:
+
+Mesmo design das outras telas
+
+Badges organizadas por área de atuação
+
+Badges inicialmente aparecem:
+
+Apagadas
+
+Cinza
+
+Como se estivessem “bloqueadas”
+
+Sistema de Moedas:
+
+Ao concluir tarefas e missões, o usuário ganha moedas
+
+As moedas podem ser usadas para comprar/desbloquear badges
+
+Cada área (Backend, Frontend, Mobile, etc.) possui suas próprias badges exclusivas
+
+🏆 Tela de Conquistas
+
+A Tela de Conquistas funciona de forma semelhante à tela de badges, porém:
+
+As conquistas não são compradas
+
+São desbloqueadas automaticamente ao cumprir regras específicas
+
+Exemplos:
+
+Concluir X tarefas
+
+Completar um módulo inteiro
+
+Subir de nível
+
+Manter uma sequência de estudos
+
+As regras de desbloqueio serão definidas posteriormente.
+
+🧑‍💻 Áreas, Subáreas e Linguagens Disponíveis
+
+O sistema utiliza como base as seguintes áreas:
+
+Desenvolvimento de Software
+
+Backend (Java, C#, Python, Node.js, Go)
+
+Frontend (HTML, CSS, JavaScript, React, Angular, Vue)
+
+Mobile (Android, iOS, Flutter, React Native)
+
+Full Stack
+
+Infraestrutura & Cloud
+
+DevOps
+
+Cloud Engineer
+
+SysAdmin / Infra
+
+Segurança da Informação
+
+Cybersecurity (Pentest, Blue Team, Red Team, SOC)
+
+Dados & Inteligência Artificial
+
+Data Analyst
+
+Data Engineer
+
+Data Scientist
+
+Machine Learning Engineer
+
+Qualidade & Testes
+
+QA / Test Engineer
+
+Design & Produto
+
+UI Designer
+
+UX Designer
+
+Product Manager
+
+Gestão & Estratégia
+
+Tech Lead
+
+Engineering Manager
+
+CTO
+
+Outras Áreas
+
+Game Development
+
+Embedded Systems
+
+RPA
+
+🎯 Experiência Final
+
+O AprendIA não é apenas uma plataforma de estudo, mas um ecossistema gamificado de evolução profissional, onde o usuário:
+
+Aprende no próprio ritmo
+
+Visualiza progresso constante
+
+Se sente recompensado
+
+Evolui como em um jogo
